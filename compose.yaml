@@ -1,0 +1,114 @@
+name: spark-cluster-project
+
+x-spark: &spark
+  image: tobd-spark:3.5.1
+  build: .
+  environment:
+    PYSPARK_PYTHON: python3
+    MINIO_ACCESS_KEY: ${MINIO_ROOT_USER:-sparkdemo}
+    MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-sparkdemo-local-password}
+  restart: "no"
+
+services:
+  minio:
+    image: minio/minio:RELEASE.2025-02-18T16-25-55Z
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-sparkdemo}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-sparkdemo-local-password}
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+    volumes:
+      - minio_data:/data
+
+  minio-create-bucket:
+    image: minio/minio:RELEASE.2025-02-18T16-25-55Z
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-sparkdemo}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-sparkdemo-local-password}
+    depends_on:
+      - minio
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        until mc alias set lake http://minio:9000 "$$MINIO_ROOT_USER" "$$MINIO_ROOT_PASSWORD"; do sleep 2; done
+        mc mb --ignore-existing lake/data-lake
+
+  spark-master:
+    <<: *spark
+    hostname: spark-master
+    depends_on:
+      minio-create-bucket:
+        condition: service_completed_successfully
+    environment:
+      MINIO_ACCESS_KEY: ${MINIO_ROOT_USER:-sparkdemo}
+      MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-sparkdemo-local-password}
+      JUPYTER_TOKEN: ${JUPYTER_TOKEN:-spark-lab-demo}
+    ports:
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:7077:7077"
+      - "127.0.0.1:4040:4040"
+      - "127.0.0.1:8888:8888"
+    volumes:
+      - ./app:/app/labs
+      - ./results:/results
+    command:
+      - bash
+      - -c
+      - |
+        start-master.sh --host spark-master
+        exec jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --allow-root --ServerApp.root_dir=/app
+
+  spark-worker-1:
+    <<: *spark
+    hostname: spark-worker-1
+    depends_on:
+      - spark-master
+    ports:
+      - "127.0.0.1:8081:8081"
+    command: ["spark-class", "org.apache.spark.deploy.worker.Worker", "--host", "spark-worker-1", "--cores", "1", "--memory", "1536m", "spark://spark-master:7077"]
+
+  spark-worker-2:
+    <<: *spark
+    hostname: spark-worker-2
+    depends_on:
+      - spark-master
+    ports:
+      - "127.0.0.1:8082:8081"
+    command: ["spark-class", "org.apache.spark.deploy.worker.Worker", "--host", "spark-worker-2", "--cores", "1", "--memory", "1536m", "spark://spark-master:7077"]
+
+  spark-history:
+    <<: *spark
+    hostname: spark-history
+    depends_on:
+      - spark-master
+    environment:
+      SPARK_HISTORY_OPTS: "-Dspark.history.fs.logDirectory=file:///results/events"
+    ports:
+      - "127.0.0.1:18080:18080"
+    volumes:
+      - ./results:/results:ro
+    command: ["spark-class", "org.apache.spark.deploy.history.HistoryServer"]
+
+  upload:
+    image: minio/minio:RELEASE.2025-02-18T16-25-55Z
+    profiles: ["upload"]
+    depends_on:
+      minio-create-bucket:
+        condition: service_completed_successfully
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-sparkdemo}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-sparkdemo-local-password}
+    volumes:
+      - ./data:/input:ro
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        mc alias set lake http://minio:9000 "$$MINIO_ROOT_USER" "$$MINIO_ROOT_PASSWORD"
+        mc cp /input/nyc_yellow_taxi_trip_records_from_Jan_to_Aug_2023.csv lake/data-lake/raw/nyc_taxi_2023.csv
+
+volumes:
+  minio_data:

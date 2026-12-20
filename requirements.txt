@@ -1,0 +1,8 @@
+py4j==0.10.9.7
+graphframes-py==0.11.0
+jupyterlab>=4.2,<5
+numpy>=1.26,<2
+pandas>=2.1,<3
+scikit-learn>=1.4,<2
+matplotlib>=3.8,<4
+pyarrow>=14,<20

@@ -1,0 +1,34 @@
+{
+  "application_id": "app-20261220180510-0000",
+  "application_completed": true,
+  "application_duration_ms": 48631,
+  "master_status": "ALIVE",
+  "workers": [
+    {
+      "host": "spark-worker-1",
+      "state": "ALIVE",
+      "cores": 1,
+      "memory_mib": 1536
+    },
+    {
+      "host": "spark-worker-2",
+      "state": "ALIVE",
+      "cores": 1,
+      "memory_mib": 1536
+    }
+  ],
+  "executors": [
+    {
+      "id": "0",
+      "host": "spark-worker-1",
+      "completed_tasks": 111,
+      "failed_tasks": 0
+    },
+    {
+      "id": "1",
+      "host": "spark-worker-2",
+      "completed_tasks": 99,
+      "failed_tasks": 0
+    }
+  ]
+}
