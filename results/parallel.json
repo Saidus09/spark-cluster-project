@@ -3,7 +3,7 @@
     "0": "spark-worker-1",
     "1": "spark-worker-2"
   },
-  "stages_with_parallel_workers": 13,
+  "stages_with_parallel_workers": 17,
   "worker_overlap_proven": true,
   "best_overlap": {
     "stage": 6,
@@ -14,20 +14,20 @@
       "spark-worker-2"
     ],
     "first_task": {
-      "host": "spark-worker-1",
-      "executor": "0",
-      "launch_ms": 1797789945606,
-      "finish_ms": 1797789946889,
+      "host": "spark-worker-2",
+      "executor": "1",
+      "launch_ms": 1797790658816,
+      "finish_ms": 1797790659983,
       "task_id": 136
     },
     "second_task": {
-      "host": "spark-worker-2",
-      "executor": "1",
-      "launch_ms": 1797789945607,
-      "finish_ms": 1797789946988,
+      "host": "spark-worker-1",
+      "executor": "0",
+      "launch_ms": 1797790658816,
+      "finish_ms": 1797790660006,
       "task_id": 137
     },
-    "overlap_ms": 1282
+    "overlap_ms": 1167
   },
   "stages": [
     {
@@ -39,20 +39,20 @@
         "spark-worker-2"
       ],
       "first_task": {
-        "host": "spark-worker-1",
-        "executor": "0",
-        "launch_ms": 1797789916558,
-        "finish_ms": 1797789917433,
+        "host": "spark-worker-2",
+        "executor": "1",
+        "launch_ms": 1797790632736,
+        "finish_ms": 1797790633534,
         "task_id": 2
       },
       "second_task": {
-        "host": "spark-worker-2",
-        "executor": "1",
-        "launch_ms": 1797789916557,
-        "finish_ms": 1797789918483,
+        "host": "spark-worker-1",
+        "executor": "0",
+        "launch_ms": 1797790632735,
+        "finish_ms": 1797790634348,
         "task_id": 1
       },
-      "overlap_ms": 875
+      "overlap_ms": 798
     },
     {
       "stage": 4,
@@ -63,20 +63,20 @@
         "spark-worker-2"
       ],
       "first_task": {
-        "host": "spark-worker-1",
-        "executor": "0",
-        "launch_ms": 1797789927284,
-        "finish_ms": 1797789928061,
-        "task_id": 69
-      },
-      "second_task": {
         "host": "spark-worker-2",
         "executor": "1",
-        "launch_ms": 1797789927284,
-        "finish_ms": 1797789928163,
+        "launch_ms": 1797790642519,
+        "finish_ms": 1797790643213,
         "task_id": 70
       },
-      "overlap_ms": 777
+      "second_task": {
+        "host": "spark-worker-1",
+        "executor": "0",
+        "launch_ms": 1797790642519,
+        "finish_ms": 1797790643219,
+        "task_id": 69
+      },
+      "overlap_ms": 694
     },
     {
       "stage": 6,
@@ -87,20 +87,20 @@
         "spark-worker-2"
       ],
       "first_task": {
-        "host": "spark-worker-1",
-        "executor": "0",
-        "launch_ms": 1797789945606,
-        "finish_ms": 1797789946889,
+        "host": "spark-worker-2",
+        "executor": "1",
+        "launch_ms": 1797790658816,
+        "finish_ms": 1797790659983,
         "task_id": 136
       },
       "second_task": {
-        "host": "spark-worker-2",
-        "executor": "1",
-        "launch_ms": 1797789945607,
-        "finish_ms": 1797789946988,
+        "host": "spark-worker-1",
+        "executor": "0",
+        "launch_ms": 1797790658816,
+        "finish_ms": 1797790660006,
         "task_id": 137
       },
-      "overlap_ms": 1282
+      "overlap_ms": 1167
     },
     {
       "stage": 8,
@@ -113,18 +113,18 @@
       "first_task": {
         "host": "spark-worker-2",
         "executor": "1",
-        "launch_ms": 1797789951404,
-        "finish_ms": 1797789951549,
-        "task_id": 153
+        "launch_ms": 1797790664170,
+        "finish_ms": 1797790664267,
+        "task_id": 154
       },
       "second_task": {
         "host": "spark-worker-1",
         "executor": "0",
-        "launch_ms": 1797789951404,
-        "finish_ms": 1797789951554,
-        "task_id": 154
+        "launch_ms": 1797790664170,
+        "finish_ms": 1797790664296,
+        "task_id": 153
       },
-      "overlap_ms": 145
+      "overlap_ms": 97
     },
     {
       "stage": 11,
@@ -135,20 +135,20 @@
         "spark-worker-2"
       ],
       "first_task": {
-        "host": "spark-worker-1",
-        "executor": "0",
-        "launch_ms": 1797789951858,
-        "finish_ms": 1797789952004,
-        "task_id": 161
-      },
-      "second_task": {
         "host": "spark-worker-2",
         "executor": "1",
-        "launch_ms": 1797789951858,
-        "finish_ms": 1797789952031,
+        "launch_ms": 1797790664508,
+        "finish_ms": 1797790664681,
         "task_id": 160
       },
-      "overlap_ms": 146
+      "second_task": {
+        "host": "spark-worker-1",
+        "executor": "0",
+        "launch_ms": 1797790664509,
+        "finish_ms": 1797790664686,
+        "task_id": 161
+      },
+      "overlap_ms": 172
     },
     {
       "stage": 14,
@@ -159,20 +159,20 @@
         "spark-worker-2"
       ],
       "first_task": {
-        "host": "spark-worker-1",
-        "executor": "0",
-        "launch_ms": 1797789952348,
-        "finish_ms": 1797789952664,
-        "task_id": 168
-      },
-      "second_task": {
         "host": "spark-worker-2",
         "executor": "1",
-        "launch_ms": 1797789952348,
-        "finish_ms": 1797789952679,
+        "launch_ms": 1797790665040,
+        "finish_ms": 1797790665293,
         "task_id": 167
       },
-      "overlap_ms": 316
+      "second_task": {
+        "host": "spark-worker-1",
+        "executor": "0",
+        "launch_ms": 1797790665040,
+        "finish_ms": 1797790665347,
+        "task_id": 168
+      },
+      "overlap_ms": 253
     },
     {
       "stage": 17,
@@ -185,18 +185,18 @@
       "first_task": {
         "host": "spark-worker-2",
         "executor": "1",
-        "launch_ms": 1797789953215,
-        "finish_ms": 1797789954072,
+        "launch_ms": 1797790665765,
+        "finish_ms": 1797790666440,
         "task_id": 174
       },
       "second_task": {
         "host": "spark-worker-1",
         "executor": "0",
-        "launch_ms": 1797789953215,
-        "finish_ms": 1797789954077,
+        "launch_ms": 1797790665765,
+        "finish_ms": 1797790666531,
         "task_id": 175
       },
-      "overlap_ms": 857
+      "overlap_ms": 675
     },
     {
       "stage": 20,
@@ -209,18 +209,18 @@
       "first_task": {
         "host": "spark-worker-1",
         "executor": "0",
-        "launch_ms": 1797789955403,
-        "finish_ms": 1797789955648,
-        "task_id": 182
+        "launch_ms": 1797790667514,
+        "finish_ms": 1797790667724,
+        "task_id": 181
       },
       "second_task": {
         "host": "spark-worker-2",
         "executor": "1",
-        "launch_ms": 1797789955403,
-        "finish_ms": 1797789955648,
-        "task_id": 181
+        "launch_ms": 1797790667514,
+        "finish_ms": 1797790667729,
+        "task_id": 182
       },
-      "overlap_ms": 245
+      "overlap_ms": 210
     },
     {
       "stage": 28,
@@ -231,25 +231,25 @@
         "spark-worker-2"
       ],
       "first_task": {
-        "host": "spark-worker-2",
-        "executor": "1",
-        "launch_ms": 1797789956244,
-        "finish_ms": 1797789956642,
+        "host": "spark-worker-1",
+        "executor": "0",
+        "launch_ms": 1797790668202,
+        "finish_ms": 1797790668327,
         "task_id": 191
       },
       "second_task": {
-        "host": "spark-worker-1",
-        "executor": "0",
-        "launch_ms": 1797789956244,
-        "finish_ms": 1797789956698,
+        "host": "spark-worker-2",
+        "executor": "1",
+        "launch_ms": 1797790668202,
+        "finish_ms": 1797790668331,
         "task_id": 190
       },
-      "overlap_ms": 398
+      "overlap_ms": 125
     },
     {
-      "stage": 29,
+      "stage": 31,
       "attempt": 0,
-      "successful_tasks": 2,
+      "successful_tasks": 6,
       "worker_hosts": [
         "spark-worker-1",
         "spark-worker-2"
@@ -257,23 +257,23 @@
       "first_task": {
         "host": "spark-worker-1",
         "executor": "0",
-        "launch_ms": 1797789957715,
-        "finish_ms": 1797789958234,
-        "task_id": 196
-      },
-      "second_task": {
-        "host": "spark-worker-2",
-        "executor": "1",
-        "launch_ms": 1797789957715,
-        "finish_ms": 1797789958235,
+        "launch_ms": 1797790668516,
+        "finish_ms": 1797790668662,
         "task_id": 197
       },
-      "overlap_ms": 519
+      "second_task": {
+        "host": "spark-worker-2",
+        "executor": "1",
+        "launch_ms": 1797790668516,
+        "finish_ms": 1797790668669,
+        "task_id": 198
+      },
+      "overlap_ms": 146
     },
     {
-      "stage": 32,
+      "stage": 34,
       "attempt": 0,
-      "successful_tasks": 2,
+      "successful_tasks": 6,
       "worker_hosts": [
         "spark-worker-1",
         "spark-worker-2"
@@ -281,18 +281,18 @@
       "first_task": {
         "host": "spark-worker-1",
         "executor": "0",
-        "launch_ms": 1797789958322,
-        "finish_ms": 1797789958423,
-        "task_id": 199
+        "launch_ms": 1797790668947,
+        "finish_ms": 1797790669304,
+        "task_id": 204
       },
       "second_task": {
         "host": "spark-worker-2",
         "executor": "1",
-        "launch_ms": 1797789958322,
-        "finish_ms": 1797789958437,
-        "task_id": 200
+        "launch_ms": 1797790668947,
+        "finish_ms": 1797790669316,
+        "task_id": 205
       },
-      "overlap_ms": 101
+      "overlap_ms": 357
     },
     {
       "stage": 35,
@@ -305,18 +305,18 @@
       "first_task": {
         "host": "spark-worker-2",
         "executor": "1",
-        "launch_ms": 1797789958532,
-        "finish_ms": 1797789958595,
-        "task_id": 203
+        "launch_ms": 1797790670063,
+        "finish_ms": 1797790670480,
+        "task_id": 211
       },
       "second_task": {
         "host": "spark-worker-1",
         "executor": "0",
-        "launch_ms": 1797789958532,
-        "finish_ms": 1797789958613,
-        "task_id": 202
+        "launch_ms": 1797790670062,
+        "finish_ms": 1797790670518,
+        "task_id": 210
       },
-      "overlap_ms": 63
+      "overlap_ms": 417
     },
     {
       "stage": 38,
@@ -327,21 +327,117 @@
         "spark-worker-2"
       ],
       "first_task": {
+        "host": "spark-worker-1",
+        "executor": "0",
+        "launch_ms": 1797790670597,
+        "finish_ms": 1797790670668,
+        "task_id": 214
+      },
+      "second_task": {
         "host": "spark-worker-2",
         "executor": "1",
-        "launch_ms": 1797789958735,
-        "finish_ms": 1797789958811,
-        "task_id": 205
+        "launch_ms": 1797790670596,
+        "finish_ms": 1797790670675,
+        "task_id": 213
+      },
+      "overlap_ms": 71
+    },
+    {
+      "stage": 41,
+      "attempt": 0,
+      "successful_tasks": 2,
+      "worker_hosts": [
+        "spark-worker-1",
+        "spark-worker-2"
+      ],
+      "first_task": {
+        "host": "spark-worker-2",
+        "executor": "1",
+        "launch_ms": 1797790670765,
+        "finish_ms": 1797790670825,
+        "task_id": 216
       },
       "second_task": {
         "host": "spark-worker-1",
         "executor": "0",
-        "launch_ms": 1797789958735,
-        "finish_ms": 1797789958814,
-        "task_id": 206
+        "launch_ms": 1797790670765,
+        "finish_ms": 1797790670829,
+        "task_id": 217
       },
-      "overlap_ms": 76
+      "overlap_ms": 60
+    },
+    {
+      "stage": 44,
+      "attempt": 0,
+      "successful_tasks": 2,
+      "worker_hosts": [
+        "spark-worker-1",
+        "spark-worker-2"
+      ],
+      "first_task": {
+        "host": "spark-worker-1",
+        "executor": "0",
+        "launch_ms": 1797790670900,
+        "finish_ms": 1797790670978,
+        "task_id": 220
+      },
+      "second_task": {
+        "host": "spark-worker-2",
+        "executor": "1",
+        "launch_ms": 1797790670899,
+        "finish_ms": 1797790670980,
+        "task_id": 219
+      },
+      "overlap_ms": 78
+    },
+    {
+      "stage": 52,
+      "attempt": 0,
+      "successful_tasks": 2,
+      "worker_hosts": [
+        "spark-worker-1",
+        "spark-worker-2"
+      ],
+      "first_task": {
+        "host": "spark-worker-1",
+        "executor": "0",
+        "launch_ms": 1797790671142,
+        "finish_ms": 1797790671195,
+        "task_id": 225
+      },
+      "second_task": {
+        "host": "spark-worker-2",
+        "executor": "1",
+        "launch_ms": 1797790671142,
+        "finish_ms": 1797790671206,
+        "task_id": 224
+      },
+      "overlap_ms": 53
+    },
+    {
+      "stage": 55,
+      "attempt": 0,
+      "successful_tasks": 2,
+      "worker_hosts": [
+        "spark-worker-1",
+        "spark-worker-2"
+      ],
+      "first_task": {
+        "host": "spark-worker-1",
+        "executor": "0",
+        "launch_ms": 1797790671264,
+        "finish_ms": 1797790671357,
+        "task_id": 228
+      },
+      "second_task": {
+        "host": "spark-worker-2",
+        "executor": "1",
+        "launch_ms": 1797790671264,
+        "finish_ms": 1797790671357,
+        "task_id": 227
+      },
+      "overlap_ms": 93
     }
   ],
-  "application_id": "app-20261220180510-0000"
+  "application_id": "app-20261220181707-0001"
 }

@@ -5,6 +5,8 @@ import os
 from collections import Counter, defaultdict
 from decimal import Decimal
 from pathlib import Path
+from math import isclose
+from statistics import mean as python_mean, pstdev
 from time import perf_counter
 
 from pyspark.sql import SparkSession, functions as F
@@ -90,8 +92,13 @@ def load_and_prepare(spark, input_path, output_path):
 
 
 def queries(df):
-    """Three separate Spark actions. Return ranked, deterministic results."""
-    mean = df.agg(F.avg("distance").alias("mean")).first()["mean"]
+    """Execute five distributed analytical tasks and return their results."""
+    moments = df.agg(
+        F.avg("distance").alias("mean"),
+        F.stddev_pop("distance").alias("stddev"),
+    ).first()
+    mean = moments["mean"]
+    stddev = moments["stddev"]
     if mean is None:
         raise ValueError("Input must contain at least one valid trip")
 
@@ -112,8 +119,19 @@ def queries(df):
         .groupBy("payment_type").count()
         .orderBy("payment_type").collect()
     )
+    within_three_sigma = df.filter(
+        F.abs(F.col("distance") - mean) <= 3 * stddev
+    ).count()
+    busiest_day = (
+        df.groupBy("pickup_date").count()
+        .orderBy(F.desc("count"), F.asc("pickup_date"))
+        .first()
+    )
     return {
         "mean_distance": mean,
+        "distance_stddev_population": stddev,
+        "within_three_sigma_count": within_three_sigma,
+        "busiest_day": busiest_day.asDict(),
         "above_mean_top_zone": above_mean[0].asDict() if above_mean else None,
         "highest_positive_total_zone": highest_amount[0].asDict() if highest_amount else None,
         "payment_counts_2_to_5_miles": [row.asDict() for row in payment_counts],
@@ -121,13 +139,17 @@ def queries(df):
 
 
 def independent_python_queries(rows):
-    mean = sum(row.distance for row in rows) / len(rows)
+    distances = [row.distance for row in rows]
+    mean = python_mean(distances)
+    stddev = pstdev(distances)
     above_mean = Counter(row.pickup_zone for row in rows if row.distance > mean)
     totals = defaultdict(Decimal)
     for row in rows:
         if row.amount > 0:
             totals[row.pickup_zone] += row.amount
     payments = Counter(row.payment_type for row in rows if 2 <= row.distance <= 5)
+    daily_counts = Counter(row.pickup_date for row in rows)
+    busiest_date, busiest_count = min(daily_counts.items(), key=lambda item: (-item[1], item[0]))
 
     def winner(values, field):
         if not values:
@@ -137,6 +159,9 @@ def independent_python_queries(rows):
 
     return {
         "mean_distance": mean,
+        "distance_stddev_population": stddev,
+        "within_three_sigma_count": sum(abs(distance - mean) <= 3 * stddev for distance in distances),
+        "busiest_day": {"pickup_date": busiest_date, "count": busiest_count},
         "above_mean_top_zone": winner(above_mean, "count"),
         "highest_positive_total_zone": winner(totals, "positive_amount"),
         "payment_counts_2_to_5_miles": [
@@ -147,13 +172,16 @@ def independent_python_queries(rows):
 
 
 def validate_sample(spark, df):
-    rows = df.orderBy("pickup_date", "pickup_zone", "distance", "amount", "payment_type").limit(1000).collect()
+    rows = df.orderBy(F.rand(42)).limit(1000).collect()
     sample = spark.createDataFrame(rows, df.schema)
     expected = independent_python_queries(rows)
     actual = queries(sample)
-    if abs(expected.pop("mean_distance") - actual.pop("mean_distance")) > 1e-9 or expected != actual:
+    for field in ("mean_distance", "distance_stddev_population"):
+        if not isclose(expected.pop(field), actual.pop(field), rel_tol=1e-9, abs_tol=1e-9):
+            raise AssertionError(f"Control calculation does not match for {field}")
+    if expected != actual:
         raise AssertionError(f"Control calculations do not match: {expected} vs {actual}")
-    return {"rows": len(rows), "all_three_queries_match": True}
+    return {"rows": len(rows), "all_five_queries_match": True}
 
 
 def main():

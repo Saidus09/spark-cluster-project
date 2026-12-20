@@ -1,7 +1,7 @@
 {
-  "application_id": "app-20261220180510-0000",
+  "application_id": "app-20261220181707-0001",
   "application_completed": true,
-  "application_duration_ms": 48631,
+  "application_duration_ms": 43953,
   "master_status": "ALIVE",
   "workers": [
     {
@@ -27,7 +27,7 @@
     {
       "id": "1",
       "host": "spark-worker-2",
-      "completed_tasks": 99,
+      "completed_tasks": 119,
       "failed_tasks": 0
     }
   ]

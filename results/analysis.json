@@ -1,7 +1,7 @@
 {
   "spark_version": "3.5.1",
   "master": "spark://spark-master:7077",
-  "application_id": "app-20261220180510-0000",
+  "application_id": "app-20261220181707-0001",
   "input": "s3a://data-lake/raw/nyc_taxi_2023.csv",
   "clean_output": "s3a://data-lake/cleaned/nyc_taxi_2023_jan_jun",
   "period": {
@@ -17,7 +17,13 @@
     "clean_partitions": 6
   },
   "answers": {
-    "mean_distance": 4.1379196843856665,
+    "mean_distance": 4.137919684385787,
+    "distance_stddev_population": 251.3951452476249,
+    "within_three_sigma_count": 19222458,
+    "busiest_day": {
+      "pickup_date": "2023-05-18",
+      "count": 133066
+    },
     "above_mean_top_zone": {
       "pickup_zone": 132,
       "count": 924264
@@ -51,8 +57,8 @@
   },
   "validation": {
     "rows": 1000,
-    "all_three_queries_match": true
+    "all_five_queries_match": true
   },
-  "analysis_seconds": 4.382,
-  "total_seconds": 46.005
+  "analysis_seconds": 4.463,
+  "total_seconds": 41.779
 }
