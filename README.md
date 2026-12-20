@@ -121,4 +121,4 @@ docker compose down
 - `app/taxi_analysis.ipynb` — интерактивная версия.
 - `scripts/download_data.py` — загрузка и извлечение данных.
 - `scripts/verify_parallel.py` — анализ журналов событий Spark.
-- `results/` — результаты выполнения.
+- `results/` - результаты выполнения.
