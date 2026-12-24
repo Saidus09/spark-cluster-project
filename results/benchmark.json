@@ -1,0 +1,63 @@
+{
+  "input": "s3a://data-lake/cleaned/nyc_taxi_2023_jan_jun",
+  "warmup_per_application": 1,
+  "trials": [
+    {
+      "workers": 1,
+      "seconds": 5.107758,
+      "application_id": "app-20261224085617-0000",
+      "worker_hosts": [
+        "spark-worker-2"
+      ]
+    },
+    {
+      "workers": 2,
+      "seconds": 3.902809,
+      "application_id": "app-20261224085642-0001",
+      "worker_hosts": [
+        "spark-worker-1",
+        "spark-worker-2"
+      ]
+    },
+    {
+      "workers": 2,
+      "seconds": 4.258914,
+      "application_id": "app-20261224085658-0002",
+      "worker_hosts": [
+        "spark-worker-1",
+        "spark-worker-2"
+      ]
+    },
+    {
+      "workers": 1,
+      "seconds": 5.202482,
+      "application_id": "app-20261224085716-0003",
+      "worker_hosts": [
+        "spark-worker-2"
+      ]
+    },
+    {
+      "workers": 1,
+      "seconds": 5.523551,
+      "application_id": "app-20261224085734-0004",
+      "worker_hosts": [
+        "spark-worker-2"
+      ]
+    },
+    {
+      "workers": 2,
+      "seconds": 3.844768,
+      "application_id": "app-20261224085752-0005",
+      "worker_hosts": [
+        "spark-worker-1",
+        "spark-worker-2"
+      ]
+    }
+  ],
+  "median_seconds": {
+    "1": 5.202482,
+    "2": 3.902809
+  },
+  "speedup": 1.3330096348553055,
+  "same_answers_in_all_trials": true
+}

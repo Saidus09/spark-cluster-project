@@ -20,13 +20,13 @@ END_DATE = "2023-07-01"
 RESULTS = Path("/results")
 
 
-def create_spark():
+def create_spark(max_cores=2):
     return (
         SparkSession.builder.appName("NYC Taxi Distributed Analysis")
         .master("spark://spark-master:7077")
         .config("spark.driver.host", "spark-master")
         .config("spark.driver.bindAddress", "0.0.0.0")
-        .config("spark.cores.max", "2")
+        .config("spark.cores.max", str(max_cores))
         .config("spark.executor.cores", "1")
         .config("spark.executor.memory", "1g")
         .config("spark.scheduler.minRegisteredResourcesRatio", "1.0")
@@ -91,6 +91,10 @@ def load_and_prepare(spark, input_path, output_path):
     return cleaned, stats
 
 
+def daily_trip_counts(df):
+    return df.groupBy("pickup_date").count()
+
+
 def queries(df):
     """Execute five distributed analytical tasks and return their results."""
     moments = df.agg(
@@ -123,7 +127,7 @@ def queries(df):
         F.abs(F.col("distance") - mean) <= 3 * stddev
     ).count()
     busiest_day = (
-        df.groupBy("pickup_date").count()
+        daily_trip_counts(df)
         .orderBy(F.desc("count"), F.asc("pickup_date"))
         .first()
     )
