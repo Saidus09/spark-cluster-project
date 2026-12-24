@@ -1,6 +1,8 @@
-"""Generate the report figures from the project architecture and daily trip counts."""
+"""Generate figures for the cluster architecture, trip counts and benchmark."""
 import csv
+import json
 from datetime import date
+from pathlib import Path
 
 import matplotlib
 
@@ -8,7 +10,7 @@ matplotlib.use("Agg")
 
 from matplotlib import dates, pyplot as plt
 from matplotlib.patches import FancyArrowPatch
-from pathlib import Path
+from matplotlib.ticker import FuncFormatter
 
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
@@ -70,6 +72,37 @@ def plot_architecture():
     plt.close(fig)
 
 
+def plot_worker_benchmark():
+    benchmark = json.loads((RESULTS / "benchmark.json").read_text())
+    fig, axis = plt.subplots(figsize=(8, 2.45), layout="constrained")
+    all_times = [trial["seconds"] for trial in benchmark["trials"]]
+    margin = (max(all_times) - min(all_times)) * 0.18
+    axis.set_xlim(min(all_times) - margin, max(all_times) + margin)
+    axis.set_ylim(-0.45, 1.50)
+
+    for row, workers in ((1, 1), (0, 2)):
+        times = [trial["seconds"] for trial in benchmark["trials"] if trial["workers"] == workers]
+        midpoint = benchmark["median_seconds"][str(workers)]
+        label = f"{midpoint:.3f}".replace(".", ",")
+        # Stack the three markers vertically so close measurements are visible.
+        levels = [row + (index - (len(times) - 1) / 2) * 0.13 for index in range(len(times))]
+        axis.vlines(midpoint, row - 0.22, row + 0.22, color="#242424", linewidth=2)
+        axis.scatter(times, levels, s=33, facecolors="white", edgecolors="#242424",
+                     linewidths=1.2, zorder=3)
+        axis.text(midpoint, row + 0.26, f"Медиана {label} с", ha="center",
+                  va="bottom", fontsize=10)
+
+    axis.set_yticks([1, 0], ["1 Worker", "2 Worker"])
+    axis.tick_params(axis="y", length=0)
+    axis.set_xlabel("Время пяти запросов, с")
+    axis.xaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:g}".replace(".", ",")))
+    axis.grid(axis="x", color="#dddddd", linewidth=0.6)
+    axis.spines[["top", "right", "left"]].set_visible(False)
+    fig.savefig(RESULTS / "worker_benchmark.png", dpi=220)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     plot_architecture()
     plot_daily_trips()
+    plot_worker_benchmark()

@@ -118,6 +118,8 @@ python3 scripts/verify_parallel.py
 
 Отношение медиан T₁/T₂ равно 1,33. Оба Worker выполнялись на одном Mac с общим хранилищем. Исходные измерения, ID приложений и имена узлов записаны в [benchmark.json](results/benchmark.json).
 
+![Шесть замеров времени и медианы для одного и двух Worker](results/worker_benchmark.png)
+
 После основного запуска замеры можно повторить через Master:
 
 ```bash
